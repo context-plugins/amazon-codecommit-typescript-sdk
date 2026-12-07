@@ -1,0 +1,16 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { branchInfoSchema, type BranchInfo } from "./branch-info.js";
+
+export type GetBranchOutput = {
+  branch?: BranchInfo;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const getBranchOutputSchema: Schema<GetBranchOutput> = s.object<GetBranchOutput>(
+  {
+    branch: s.optional(s.lazy(() => branchInfoSchema)),
+  },
+  { additionalProperties: s.json() },
+);

@@ -1,0 +1,17 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { approvalRuleTemplateSchema, type ApprovalRuleTemplate } from "./approval-rule-template.js";
+
+export type GetApprovalRuleTemplateOutput = {
+  approvalRuleTemplate: ApprovalRuleTemplate;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const getApprovalRuleTemplateOutputSchema: Schema<GetApprovalRuleTemplateOutput> =
+  s.object<GetApprovalRuleTemplateOutput>(
+    {
+      approvalRuleTemplate: approvalRuleTemplateSchema,
+    },
+    { additionalProperties: s.json() },
+  );
